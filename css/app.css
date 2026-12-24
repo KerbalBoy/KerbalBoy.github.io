@@ -1,5 +1,41 @@
+@font-face {
+    font-family: 'Pikmin 3 Standard';
+    src: url("../fonts/FOT-RodinNTLG Pro DB.woff");
+}
+
+@font-face {
+    font-family: 'Pikmin 3 Bubble';
+    src: url("../fonts/pikmin3_bubble_font.woff");
+}
+
+@font-face {
+    font-family: 'Interstellar Alphabet';
+    src: url("../fonts/interstellar_alphabet.woff2");
+}
+
+:root {
+    --sun-width: 0px;
+    --background-colour: #000F22;
+    --border-colour: #004765;
+    --border-border-colour: #009BD4;
+    --normal-text-colour: #1BF7F5;
+}
+
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    scrollbar-width: none;
+    background-image:url('../images/Pikmin_Background.jpeg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.test-image, html {
+    background-image:url('../images/Pikmin_Background.jpeg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+    
+.contains-text {
+    background-color: var(--background-colour);
 }
 
 h1:focus {
@@ -10,14 +46,29 @@ a, .btn-link {
     color: #0071c1;
 }
 
-.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
-}
+.text-border {    
+    border-width: 0; /* Get rid of the default border */
+    
+    --r: 8px;     /* radius   */
+    --g: var(--border-border-colour), var(--border-colour), var(--border-colour), var(--border-border-colour); /* gradient */
+        
+    border-radius:var(--r);
+    padding:calc(var(--r) + 5px);
+    background:
+        /*corners */
+            radial-gradient(farthest-side at bottom right,var(--g)) top    left /var(--r) var(--r),
+            radial-gradient(farthest-side at top    right,var(--g)) bottom left /var(--r) var(--r),
+            radial-gradient(farthest-side at bottom left ,var(--g)) top    right/var(--r) var(--r),
+            radial-gradient(farthest-side at top    left ,var(--g)) bottom right/var(--r) var(--r),
+                /* borders */
+            linear-gradient(to top   ,var(--g)) top   /calc(100% - 2*var(--r)) var(--r),
+            linear-gradient(to bottom,var(--g)) bottom/calc(100% - 2*var(--r)) var(--r),
+            linear-gradient(to right ,var(--g)) right /var(--r) calc(100% - 2*var(--r)),
+            linear-gradient(to left  ,var(--g)) left  /var(--r) calc(100% - 2*var(--r));
+    background-color: var(--background-colour);
+    background-repeat:no-repeat;
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    display: inline-block;
 }
 
 .content {
@@ -111,4 +162,66 @@ code {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
+}
+
+.sun-meter-parent {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-left: 2rem;
+}
+
+.sun-meter-bg {
+    position: relative;
+    top: 0;
+    left: 0;
+}
+
+.sun-meter-sun {
+    position: absolute;
+    top: 5px;
+    left: var(--sun-width);
+}
+
+.secret-text {
+    font-family: "Interstellar Alphabet", sans-serif;
+    font-size: 8px;
+    color: #38858D;
+}
+
+.normal-text, body, html {
+    font-family: "Pikmin 3 Standard", monospace;
+    color: var(--normal-text-colour);
+}
+
+.normal-text-orange {
+    font-family: "Pikmin 3 Standard", sans-serif;
+    color: #FFD75E;
+}
+
+.normal-text-yellow {
+    font-family: "Pikmin 3 Standard";
+    color: #FFF020;
+}
+
+.normal-text-important {
+    font-family: "Pikmin 3 Standard", sans-serif;
+    color: #FF970A;
+}
+
+.bubble-text{
+    font-family: "Pikmin 3 Bubble", sans-serif;
+    color: #736429;
+    -webkit-text-stroke: 1px #A29048;
+}
+
+.mission-center {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.mission-list {
+    display: flex;
+    flex-wrap: wrap;
 }
